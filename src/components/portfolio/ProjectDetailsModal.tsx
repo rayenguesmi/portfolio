@@ -51,6 +51,8 @@ export interface Project {
   images?: string[];
   videoUrl?: string; // Optional demo video path (relative to public/)
   githubUrl?: string;
+  extraRepos?: { label: string; url: string }[];
+  liveUrl?: string;
   demoUrl?: string;
 }
 
@@ -61,7 +63,7 @@ interface ProjectDetailsModalProps {
 }
 
 const ProjectDetailsModal = ({ project, isOpen, onClose }: ProjectDetailsModalProps) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   if (!project) return null;
 
   // Determine what media to show:
@@ -181,10 +183,37 @@ const ProjectDetailsModal = ({ project, isOpen, onClose }: ProjectDetailsModalPr
                         variant="outline"
                         size="sm"
                         className="gap-2"
-                        onClick={() => window.open(project.githubUrl, "_blank")}
+                        onClick={() =>
+                          window.open(project.githubUrl, "_blank", "noopener,noreferrer")
+                        }
                       >
                         <Github className="h-4 w-4" />
                         {t("modal.viewSource")}
+                      </Button>
+                    )}
+                    {project.extraRepos?.map((repo) => (
+                      <Button
+                        key={repo.url}
+                        variant="outline"
+                        size="sm"
+                        className="gap-2"
+                        onClick={() => window.open(repo.url, "_blank", "noopener,noreferrer")}
+                      >
+                        <Github className="h-4 w-4" />
+                        {repo.label}
+                      </Button>
+                    ))}
+                    {project.liveUrl && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-2"
+                        onClick={() =>
+                          window.open(project.liveUrl, "_blank", "noopener,noreferrer")
+                        }
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        {t("modal.liveDemo")}
                       </Button>
                     )}
                   </div>

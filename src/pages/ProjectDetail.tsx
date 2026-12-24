@@ -158,6 +158,14 @@ const ProjectDetail = () => {
                 </a>
               </Button>
             )}
+            {project.extraRepos?.map((repo) => (
+              <Button key={repo.url} asChild variant="outline" className="gap-2">
+                <a href={repo.url} target="_blank" rel="noopener noreferrer">
+                  <Github className="h-4 w-4" />
+                  <span>{repo.label}</span>
+                </a>
+              </Button>
+            ))}
             {project.liveUrl && (
               <Button asChild variant="outline" className="gap-2">
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">

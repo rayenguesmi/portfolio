@@ -14,12 +14,146 @@ import { Internship } from "@/components/portfolio/InternshipDetailsModal";
 // ── Projets (FR) ──
 export const projectsFr: Project[] = [
   {
+    slug: "enerp-tender-intelligence",
+    title: "ENERP Tender Intelligence (TUNEPS Auto)",
+    company: "EnerP",
+    period: "12/2026",
+    location: "Ben Arous, Tunisie",
+    role: "Ingénieur Full Stack & IA",
+    description:
+      "Outil interne de veille, classification et suivi des appels d'offres publics tunisiens (TUNEPS) avec collecte incrémentale, déduplication et historique immuable des modifications.",
+    problem:
+      "Le suivi manuel des appels d'offres publics sur TUNEPS est chronophage et expose les équipes au risque de manquer des mises à jour, des pièces jointes ou des opportunités par domaine métier.",
+    solution:
+      "Conception d'une plateforme d'ingestion et de suivi : collecte incrémentale TUNEPS via httpx avec reprise par watermark et débit limité, classification en 7 catégories métier (FR/EN/AR) par règles et mots-clés, pièces jointes PDF avec empreinte SHA-256, profils de recherche et workflow RBAC où la soumission des offres reste strictement humaine.",
+    architecture:
+      "Collecteur TUNEPS (httpx, Watermark) &rarr; Normalisation &amp; Déduplication &rarr; FastAPI &amp; SQLModel/Alembic &rarr; PostgreSQL &rarr; React 19 (TanStack Router &amp; Query, shadcn/ui) &rarr; Docker Compose &amp; Traefik",
+    icon: BarChart3,
+    category: "AI",
+    technologies: [
+      "FastAPI",
+      "SQLModel",
+      "SQLAlchemy",
+      "Alembic",
+      "PostgreSQL",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "TanStack Router",
+      "TanStack Query",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "i18n FR/EN/AR (RTL)",
+      "Docker Compose",
+      "Traefik",
+    ],
+    highlights: [
+      "Collecte incrémentale TUNEPS (httpx, reprise par watermark, débit limité)",
+      "Normalisation, déduplication et historique immuable des modifications",
+      "Classification en 7 catégories métier (FR/EN/AR) par règles et mots-clés",
+      "Cycle de vie des appels d'offres, pièces jointes PDF avec SHA-256, profils de recherche et import CSV/XLSX",
+      "Tableau de bord, authentification JWT + 5 rôles RBAC, audit log et soumission strictement humaine",
+    ],
+    results: [
+      "Veille TUNEPS centralisée avec traçabilité complète et historique immuable",
+      "Interface multilingue FR/EN/AR (RTL) déployée avec Docker Compose et Traefik",
+    ],
+    status: "Completed",
+    images: [],
+    githubUrl: "https://github.com/rayenguesmi/ENERP-Tender-Intelligence-TUNEPS-Auto-",
+  },
+  {
+    slug: "smart-inventory",
+    title: "Smart Inventory – PWA d'Inventaire Physique Hors Ligne",
+    company: "Projet personnel",
+    period: "11/2026",
+    location: "Tunisie",
+    role: "Développeur Full Stack / Frontend",
+    description:
+      "PWA d'inventaire physique hors ligne (1 000 à 5 000 références) avec scan de codes-barres, OCR d'étiquettes, photos, emplacements et historique non destructif.",
+    problem:
+      "Les inventaires physiques en entrepôt ou sur le terrain se déroulent souvent sans connexion internet fiable et nécessitent un scan rapide, la lecture d'étiquettes et un historique fiable.",
+    solution:
+      "Développement d'une Progressive Web App hors ligne basée sur Dexie (IndexedDB), @zxing/browser pour le scan de codes-barres, tesseract.js pour l'OCR d'étiquettes, l'import CSV/Excel, l'export Excel/CSV/ZIP, la sauvegarde JSON et une interface arabe (RTL) et français.",
+    architecture:
+      "PWA React 18 &amp; Vite &rarr; Dexie (IndexedDB) &rarr; @zxing/browser &amp; OCR tesseract.js &rarr; Moteur d'export xlsx / jszip &rarr; Netlify",
+    icon: QrCode,
+    category: "Full Stack",
+    technologies: [
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Dexie (IndexedDB)",
+      "vite-plugin-pwa",
+      "@zxing/browser",
+      "tesseract.js",
+      "xlsx",
+      "jszip",
+    ],
+    highlights: [
+      "Fonctionnement hors ligne pour 1 000 à 5 000 références via IndexedDB (Dexie)",
+      "Scan de codes-barres (@zxing/browser), OCR d'étiquettes (tesseract.js), photos et emplacements",
+      "Historique non destructif, import CSV/Excel, export Excel/CSV/ZIP et sauvegarde JSON",
+      "Interface bilingue arabe (RTL) et français",
+    ],
+    results: [
+      "Déployée en production sur Netlify avec prise en charge PWA hors ligne",
+      "Persistance locale fiable sans serveur et exports portables multi-formats",
+    ],
+    status: "Completed",
+    images: [],
+    liveUrl: "https://smartscaninv.netlify.app/",
+    githubUrl: "https://github.com/rayenguesmi/smart-inventory",
+  },
+  {
+    slug: "site-web-enerp",
+    title: "Site web officiel enerp.com.tn",
+    company: "EnerP",
+    period: "09/2026",
+    location: "Ben Arous, Tunisie",
+    role: "Développeur Frontend",
+    description:
+      "Site vitrine responsive en production pour EnerP intégrant un catalogue solaire, les solutions photovoltaïques et de pompage solaire, des formulaires de contact et de devis, et le SEO.",
+    problem:
+      "EnerP avait besoin d'une vitrine web moderne, rapide et optimisée pour le référencement afin de présenter son catalogue solaire et recueillir les demandes de devis en ligne.",
+    solution:
+      "Réalisation du site en production avec React 19, TypeScript, Vite 8, Tailwind v4, React Router v7, validation des formulaires via React Hook Form et Zod, et gestion SEO avec React Helmet Async.",
+    architecture:
+      "SPA React 19 &amp; Vite 8 &rarr; React Router v7 &rarr; React Hook Form + Zod &rarr; SEO React Helmet Async &rarr; Production",
+    icon: Sun,
+    category: "Full Stack",
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "Tailwind v4",
+      "React Router v7",
+      "React Hook Form",
+      "Zod",
+      "React Helmet Async",
+    ],
+    highlights: [
+      "Catalogue solaire responsive dédié au photovoltaïque et au pompage solaire",
+      "Formulaires de contact et de demande de devis validés avec React Hook Form et Zod",
+      "Optimisation SEO avec React Helmet Async et structure sémantique",
+    ],
+    results: [
+      "Site en ligne en production sur enerp.com.tn",
+      "Vitrine unifiée pour le catalogue solaire et la prise de contact client",
+    ],
+    status: "Completed",
+    images: [],
+    liveUrl: "https://enerp.com.tn",
+    githubUrl: "https://github.com/rayenguesmi/site-web-enerp",
+  },
+  {
     slug: "autotest",
     title: "Plateforme d'Automatisation de Tests End-to-End par IA",
     company: "Tunisie Telecom (PFE)",
     period: "01/2026 – 07/2026",
     location: "Tunis, Tunisie",
-    role: "Ingénieur IA & Full Stack (Stagiaire PFE)",
+    role: "Stagiaire PFE – IA & Full Stack",
     description:
       "Un pipeline intelligent d'automatisation de tests end-to-end générant et exécutant des scripts Selenium automatiquement à partir de spécifications Markdown via des modèles de langage (LLM).",
     problem:
@@ -59,7 +193,13 @@ export const projectsFr: Project[] = [
     status: "Completed",
     images: [],
     videoUrl: "/videos/autotest-demo.mp4",
-    githubUrl: "https://github.com/rayenguesmi",
+    githubUrl: "https://github.com/rayenguesmi/pipeline-de-test-automatique",
+    extraRepos: [
+      {
+        label: "Auto_test_plateforme",
+        url: "https://github.com/rayenguesmi/Auto_test_plateforme",
+      },
+    ],
   },
   {
     slug: "devis-management",
@@ -100,6 +240,7 @@ export const projectsFr: Project[] = [
     ],
     status: "Completed",
     images: [],
+    githubUrl: "https://github.com/rayenguesmi/devis-management-",
   },
   {
     slug: "enerp-barcode-manager",
@@ -185,7 +326,7 @@ export const projectsFr: Project[] = [
     slug: "neo-tm",
     title: "Application Neo TM – Modules IA & SSO Keycloak",
     company: "Neolians",
-    period: "06/2025 – 08/2025",
+    period: "06/2025 – 09/2025",
     location: "Tunis, Tunisie",
     role: "Stagiaire Ingénieur Logiciel",
     description:
@@ -226,7 +367,7 @@ export const projectsFr: Project[] = [
     slug: "timeforge",
     title: "TimeForge – Gestion Intelligente du Temps & des Objectifs",
     company: "Projet Académique",
-    period: "02/2025 – 05/2025",
+    period: "01/2025 – 05/2025",
     location: "Tunis, Tunisie",
     role: "Lead Développeur Full Stack",
     description:
@@ -260,13 +401,19 @@ export const projectsFr: Project[] = [
     ],
     status: "Completed",
     images: [],
-    githubUrl: "https://github.com/rayenguesmi",
+    githubUrl: "https://github.com/rayenguesmi/TIME-FOR-BACK",
+    extraRepos: [
+      {
+        label: "microservice-timeforge",
+        url: "https://github.com/rayenguesmi/microservice-timeforge",
+      },
+    ],
   },
   {
     slug: "photovoltaic-system",
     title: "Application de Supervision Photovoltaïque",
     company: "EnerP",
-    period: "06/2024 – 08/2024",
+    period: "07/2024 – 09/2024",
     location: "Ben Arous, Tunisie",
     role: "Stagiaire Développeur Web",
     description:
@@ -302,7 +449,7 @@ export const projectsFr: Project[] = [
     slug: "voip-optimization",
     title: "Audit & Optimisation de la Qualité VoIP",
     company: "Amen Bank",
-    period: "04/2024 – 06/2024",
+    period: "05/2024 – 07/2024",
     location: "Tunis, Tunisie",
     role: "Stagiaire Ingénieur",
     description:
@@ -387,7 +534,7 @@ export const educationFr = [
 export const internshipsFr: Internship[] = [
   {
     company: "EnerP",
-    role: "SOFTWARE ENGINEER",
+    role: "INGÉNIEUR LOGICIEL",
     period: "08/2026 – Présent",
     location: "Ben Arous, Tunisie",
     description:
@@ -435,7 +582,7 @@ export const internshipsFr: Internship[] = [
   {
     company: "Neolians",
     role: "STAGIAIRE INGÉNIEUR – DÉVELOPPEMENT & IA SUR NEO TM",
-    period: "06/2025 – 08/2025",
+    period: "06/2025 – 09/2025",
     location: "Tunis, Tunisie",
     description:
       "Développement de fonctionnalités full-stack pour l'application d'entreprise Neo TM avec Spring Boot et Angular. Implémentation du Single Sign-On (SSO) et OAuth2 via Keycloak. Intégration de modules IA d'analyse de données et d'automatisation.",
@@ -456,7 +603,7 @@ export const internshipsFr: Internship[] = [
   {
     company: "EnerP",
     role: "STAGIAIRE DÉVELOPPEUR WEB – SUPERVISION PHOTOVOLTAÏQUE",
-    period: "06/2024 – 08/2024",
+    period: "07/2024 – 09/2024",
     location: "Ben Arous, Tunisie",
     description:
       "Développement d'une application web de suivi télémétrique et d'analyse de performance des systèmes photovoltaïques. Surveillance en temps réel des métriques de production solaire.",
@@ -469,7 +616,7 @@ export const internshipsFr: Internship[] = [
   {
     company: "Amen Bank",
     role: "STAGIAIRE INGÉNIEUR – OPTIMISATION VOIP",
-    period: "04/2024 – 06/2024",
+    period: "05/2024 – 07/2024",
     location: "Tunis, Tunisie",
     description:
       "Diagnostic et optimisation de la qualité de service (QoS) des infrastructures de communication VoIP en environnement bancaire. Analyse des flux, réduction de la gigue et amélioration de la stabilité des appels.",

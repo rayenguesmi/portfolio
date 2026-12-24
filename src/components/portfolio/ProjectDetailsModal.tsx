@@ -179,41 +179,27 @@ const ProjectDetailsModal = ({ project, isOpen, onClose }: ProjectDetailsModalPr
                       </Button>
                     )}
                     {project.githubUrl && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="gap-2"
-                        onClick={() =>
-                          window.open(project.githubUrl, "_blank", "noopener,noreferrer")
-                        }
-                      >
-                        <Github className="h-4 w-4" />
-                        {t("modal.viewSource")}
+                      <Button asChild variant="outline" size="sm" className="gap-2">
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-4 w-4" />
+                          {t("modal.viewSource")}
+                        </a>
                       </Button>
                     )}
                     {project.extraRepos?.map((repo) => (
-                      <Button
-                        key={repo.url}
-                        variant="outline"
-                        size="sm"
-                        className="gap-2"
-                        onClick={() => window.open(repo.url, "_blank", "noopener,noreferrer")}
-                      >
-                        <Github className="h-4 w-4" />
-                        {repo.label}
+                      <Button key={repo.url} asChild variant="outline" size="sm" className="gap-2">
+                        <a href={repo.url} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-4 w-4" />
+                          {repo.label}
+                        </a>
                       </Button>
                     ))}
                     {project.liveUrl && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="gap-2"
-                        onClick={() =>
-                          window.open(project.liveUrl, "_blank", "noopener,noreferrer")
-                        }
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        {t("modal.liveDemo")}
+                      <Button asChild variant="outline" size="sm" className="gap-2">
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="h-4 w-4" />
+                          {t("modal.liveDemo")}
+                        </a>
                       </Button>
                     )}
                   </div>

@@ -54,9 +54,19 @@ const ProjectsSection = () => {
     setIsModalOpen(true);
   };
 
+  const openExternalUrl = (url: string) => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleCardActivate = (project: Project) => {
     if (project.githubUrl) {
-      window.open(project.githubUrl, "_blank", "noopener,noreferrer");
+      openExternalUrl(project.githubUrl);
     } else {
       handleProjectClick(project);
     }
@@ -174,24 +184,29 @@ const ProjectsSection = () => {
                           <div className="flex items-center gap-2 shrink-0">
                             {project.githubUrl && (
                               <Button
-                                type="button"
+                                asChild
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8 text-muted-foreground hover:text-primary"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  window.open(project.githubUrl, "_blank", "noopener,noreferrer");
-                                }}
-                                title={
-                                  lang === "fr" ? "Voir le code sur GitHub" : "View code on GitHub"
-                                }
-                                aria-label={
-                                  lang === "fr"
-                                    ? `Voir le code de ${project.title} sur GitHub`
-                                    : `View ${project.title} code on GitHub`
-                                }
                               >
-                                <Github className="h-5 w-5" />
+                                <a
+                                  href={project.githubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  title={
+                                    lang === "fr"
+                                      ? "Voir le code sur GitHub"
+                                      : "View code on GitHub"
+                                  }
+                                  aria-label={
+                                    lang === "fr"
+                                      ? `Voir le code de ${project.title} sur GitHub`
+                                      : `View ${project.title} code on GitHub`
+                                  }
+                                >
+                                  <Github className="h-5 w-5" />
+                                </a>
                               </Button>
                             )}
                             <Badge variant="outline" className="w-fit">

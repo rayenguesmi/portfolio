@@ -54,6 +54,14 @@ const ProjectsSection = () => {
     setIsModalOpen(true);
   };
 
+  const handleCardActivate = (project: Project) => {
+    if (project.githubUrl) {
+      window.open(project.githubUrl, "_blank", "noopener,noreferrer");
+    } else {
+      handleProjectClick(project);
+    }
+  };
+
   const handleResetFilters = () => {
     setActiveCategory("All");
     setSearchQuery("");
@@ -130,8 +138,28 @@ const ProjectsSection = () => {
             {filteredProjects.map((project, index) => (
               <ScrollReveal key={project.slug || index} delay={index * 0.08}>
                 <Card
-                  className="group bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow cursor-pointer hover:scale-[1.01] active:scale-[0.99] h-full flex flex-col justify-between"
-                  onClick={() => handleProjectClick(project)}
+                  tabIndex={0}
+                  role={project.githubUrl ? "link" : "button"}
+                  aria-label={
+                    project.githubUrl
+                      ? `${project.title} — ${lang === "fr" ? "Voir le code sur GitHub" : "View code on GitHub"}`
+                      : `${project.title} — ${lang === "fr" ? "Voir les détails" : "View details"}`
+                  }
+                  title={
+                    project.githubUrl
+                      ? lang === "fr"
+                        ? "Voir le code sur GitHub"
+                        : "View code on GitHub"
+                      : undefined
+                  }
+                  className="group bg-card border-border hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-300 hover:shadow-glow cursor-pointer hover:scale-[1.01] active:scale-[0.99] h-full flex flex-col justify-between"
+                  onClick={() => handleCardActivate(project)}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                      e.preventDefault();
+                      handleCardActivate(project);
+                    }
+                  }}
                 >
                   <CardHeader>
                     <div className="flex items-start gap-4">
@@ -146,14 +174,22 @@ const ProjectsSection = () => {
                           <div className="flex items-center gap-2 shrink-0">
                             {project.githubUrl && (
                               <Button
+                                type="button"
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8 text-muted-foreground hover:text-primary"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  window.open(project.githubUrl, "_blank");
+                                  window.open(project.githubUrl, "_blank", "noopener,noreferrer");
                                 }}
-                                title={t("modal.viewSource")}
+                                title={
+                                  lang === "fr" ? "Voir le code sur GitHub" : "View code on GitHub"
+                                }
+                                aria-label={
+                                  lang === "fr"
+                                    ? `Voir le code de ${project.title} sur GitHub`
+                                    : `View ${project.title} code on GitHub`
+                                }
                               >
                                 <Github className="h-5 w-5" />
                               </Button>
@@ -228,10 +264,19 @@ const ProjectsSection = () => {
 
                     {/* Card Footer Actions */}
                     <div className="pt-4 border-t border-border flex items-center justify-between text-xs mt-4">
-                      <span className="inline-flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 px-2 inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleProjectClick(project);
+                        }}
+                      >
                         <Eye className="h-3.5 w-3.5" />
-                        <span>{lang === "fr" ? "Aperçu rapide" : "Quick preview"}</span>
-                      </span>
+                        <span>{lang === "fr" ? "Détails" : "Details"}</span>
+                      </Button>
 
                       {project.slug && (
                         <Link

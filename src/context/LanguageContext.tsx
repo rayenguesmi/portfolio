@@ -53,6 +53,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "modal.highlights": { en: "Key Highlights", fr: "Points clés" },
   "modal.technologies": { en: "Technologies", fr: "Technologies" },
   "modal.viewSource": { en: "View Source Code", fr: "Voir le code source" },
+  "modal.liveDemo": { en: "Live demo", fr: "Démo" },
   "modal.completed": { en: "Completed", fr: "Terminé" },
 
   // ── Education ──
